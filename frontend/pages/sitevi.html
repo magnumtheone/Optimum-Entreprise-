@@ -1,12 +1,12 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr" class="scroll-smooth dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Offres Site Vitrine – Optimum Entreprise</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sites Vitrines – Optimum Entreprise</title>
   <meta name="description" content="Créez votre site vitrine professionnel avec Optimum Entreprise. Des solutions adaptées à votre budget pour une présence en ligne percutante.">
-  
-  <!-- Tailwind CSS -->
+
+  <!-- Tailwind CDN + config palette unifiée -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -25,7 +25,7 @@
             display: ['Space Grotesk', 'Inter', 'sans-serif'],
             sans: ['Inter', 'sans-serif']
           },
-          boxShadow: { 
+          boxShadow: {
             glow: '0 0 30px rgba(250,204,21,.4)',
             'gold-light': '0 0 20px rgba(250,204,21,.3)',
             'red-glow': '0 0 30px rgba(93,18,18,.5)',
@@ -34,7 +34,6 @@
             'float': 'float 6s ease-in-out infinite',
             'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             'gradient': 'gradient 8s ease infinite',
-            'slide-up': 'slideUp 0.6s ease-out forwards',
           },
           keyframes: {
             float: {
@@ -44,10 +43,6 @@
             gradient: {
               '0%, 100%': { backgroundPosition: '0% 50%' },
               '50%': { backgroundPosition: '100% 50%' },
-            },
-            slideUp: {
-              '0%': { opacity: '0', transform: 'translateY(30px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
             }
           }
         }
@@ -57,11 +52,9 @@
 
   <!-- CSS Principal -->
   <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Polices et Icônes -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -71,14 +64,6 @@
       overflow-x: hidden;
     }
     
-    /* Animated Background */
-    .hero-gradient {
-      background: linear-gradient(-45deg, #0a0a0a, #1a0505, #0a0a0a, #050a05);
-      background-size: 400% 400%;
-      animation: gradient 15s ease infinite;
-    }
-    
-    /* Blobs améliorés */
     .blob {
       position: absolute;
       filter: blur(120px);
@@ -88,8 +73,7 @@
       pointer-events: none;
       transition: all 1s ease;
     }
-    
-    /* Glass Card Modernisé */
+
     .glass-card {
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
       backdrop-filter: blur(20px);
@@ -105,7 +89,6 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(250, 204, 21, 0.1);
     }
 
-    /* Header fixe moderne */
     #header {
       position: fixed;
       top: 0;
@@ -123,7 +106,6 @@
       box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
     }
     
-    /* Pricing Cards */
     .pricing-card {
       position: relative;
       background: linear-gradient(180deg, rgba(31, 41, 55, 0.9) 0%, rgba(17, 24, 39, 1) 100%);
@@ -165,52 +147,20 @@
       transform: translateY(-12px) scale(1.05);
     }
     
-    /* Benefit Cards */
-    .benefit-card {
+    .feature-card {
       position: relative;
-      padding: 2rem;
+      padding: 1.5rem;
       border-radius: 1.5rem;
       background: linear-gradient(145deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.005) 100%);
       border: 1px solid rgba(255,255,255,0.08);
       transition: all 0.4s ease;
-      overflow: hidden;
     }
     
-    .benefit-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: radial-gradient(circle at top left, rgba(250,204,21,0.1), transparent 50%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    
-    .benefit-card:hover::before {
-      opacity: 1;
-    }
-    
-    .benefit-card:hover {
+    .feature-card:hover {
       border-color: rgba(250, 204, 21, 0.3);
       transform: translateY(-5px);
     }
     
-    .benefit-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 1.25rem;
-      background: linear-gradient(135deg, rgba(93,18,18,0.3) 0%, rgba(93,18,18,0.1) 100%);
-      border: 1px solid rgba(93,18,18,0.3);
-    }
-    
-    /* CTA Section */
     .cta-section {
       position: relative;
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
@@ -218,18 +168,6 @@
       overflow: hidden;
     }
     
-    .cta-section::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(250,204,21,0.05) 0%, transparent 50%);
-      animation: float 10s ease-in-out infinite;
-    }
-    
-    /* Reveal Animation */
     .reveal {
       opacity: 0;
       transform: translateY(30px);
@@ -241,7 +179,6 @@
       transform: translateY(0);
     }
     
-    /* Badge moderne */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -257,14 +194,13 @@
       color: #facc15;
     }
     
-    /* Button moderne */
     .btn-modern {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.75rem;
-      padding: 1rem 2rem;
+      padding: 0.75rem 1.5rem;
       border-radius: 9999px;
       font-weight: 700;
       text-transform: uppercase;
@@ -311,7 +247,6 @@
       box-shadow: 0 15px 40px rgba(93,18,18,0.4);
     }
     
-    /* Text Input */
     .text-input {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -325,63 +260,25 @@
       outline: none;
       box-shadow: 0 0 0 3px rgba(250,204,21,0.2);
     }
-    
-    /* Process Steps */
-    .process-step {
-      position: relative;
-      padding-left: 4rem;
-    }
-    
-    .process-step::before {
-      content: attr(data-step);
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 3rem;
-      height: 3rem;
-      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: #0a0a0a;
-      font-size: 1.25rem;
-    }
-    
-    .process-step:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      left: 1.4rem;
-      top: 3.5rem;
-      width: 2px;
-      height: calc(100% - 1rem);
-      background: linear-gradient(to bottom, #facc15, transparent);
-    }
   </style>
 </head>
 
 <body class="antialiased selection:bg-brand-gold selection:text-brand-dark">
-  <a href="#main-content" class="skip-link">Aller au contenu</a>
-
-  <!-- Blocs décoratifs animés -->
+  <!-- Blobs décoratifs -->
   <div class="blob w-48 h-48 md:w-[40rem] md:h-[40rem] bg-brand-gold rounded-full top-[-5%] right-[-10%] md:top-[-15%] md:right-[-15%] animate-pulse-slow"></div>
   <div class="blob w-64 h-64 md:w-[50rem] md:h-[50rem] bg-brand-red rounded-full bottom-[10%] left-[-15%] md:left-[-20%] animate-pulse-slow" style="animation-delay: 2s;"></div>
-  <div class="blob hidden md:block w-[30rem] h-[30rem] bg-gradient-to-br from-brand-gold to-brand-red rounded-full top-[50%] right-[5%] animate-float opacity-20"></div>
 
-  <!-- Header unifié avec la page principale -->
+  <!-- Header -->
   <header id="header" class="py-4">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="glass-panel rounded-2xl px-6 py-3 flex justify-between items-center">
-        <!-- Logo -->
-        <a href="../../index.html" class="flex items-center gap-3 group" aria-label="Accueil Optimum Entreprise">
-          <div class="relative w-10 h-10 overflow-hidden rounded-full border-2 border-brand-gold/50 shadow-[0_0_15px_rgba(250,204,21,0.3)] bg-black">
-            <img src="../images/offbg.png" alt="Logo Optimum Entreprise" class="w-full h-full object-contain p-0.5 group-hover:scale-110 transition-transform duration-500" loading="lazy">
+      <div class="glass-card rounded-2xl px-6 py-3 flex justify-between items-center">
+        <a href="../../index.html" class="flex items-center gap-3 group" aria-label="Accueil">
+          <div class="w-10 h-10 rounded-full border-2 border-brand-gold/50 shadow-glow bg-black overflow-hidden">
+            <img src="../images/offbg.png" alt="Logo" class="w-full h-full object-contain p-0.5 group-hover:scale-110 transition-transform duration-500" loading="lazy">
           </div>
-          <span class="hidden sm:inline font-display font-bold text-xl tracking-wide text-white group-hover:text-brand-gold transition-colors">OPTIMUM ENTREPRISE</span>
+          <span class="hidden sm:inline font-display font-bold text-xl tracking-wide text-white group-hover:text-brand-gold transition-colors">OPTIMUM</span>
         </a>
 
-        <!-- Desktop Menu -->
         <div class="hidden md:flex items-center gap-8 text-sm font-medium">
           <a href="../../index.html#services" class="hover:text-brand-gold transition-colors relative group">
             Services
@@ -395,22 +292,20 @@
             Formations
             <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-gold transition-all duration-300 group-hover:w-full"></span>
           </a>
-          <a href="./contact.html" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-red to-red-900 hover:from-red-600 hover:to-brand-red text-white shadow-lg hover:shadow-red-900/40 transition-all duration-300 transform hover:-translate-y-0.5">
+          <a href="./contact.html" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-red to-red-900 hover:from-red-600 hover:to-brand-red text-white shadow-lg hover:shadow-red-900/40 transition-all">
             Contact
           </a>
         </div>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" class="md:hidden text-white hover:text-brand-gold transition-colors" aria-label="Ouvrir le menu" aria-expanded="false">
-          <i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
+        <button id="mobile-menu-btn" class="md:hidden text-white hover:text-brand-gold" aria-label="Menu">
+          <i class="fa-solid fa-bars text-xl"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" role="navigation" aria-hidden="true" class="fixed inset-0 bg-black/95 z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col justify-center items-center gap-8 text-2xl font-display">
-      <button id="close-mobile-menu" class="absolute top-8 right-8 text-white/50 hover:text-white" aria-label="Fermer le menu">
-        <i class="fa-solid fa-xmark text-3xl" aria-hidden="true"></i>
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-40 transform translate-x-full transition-transform md:hidden flex flex-col justify-center items-center gap-8 text-2xl">
+      <button id="close-mobile-menu" class="absolute top-8 right-8 text-white/50 hover:text-white">
+        <i class="fa-solid fa-xmark text-3xl"></i>
       </button>
       <a href="../../index.html#services" class="hover:text-brand-gold mobile-link">Services</a>
       <a href="../../index.html#projets" class="hover:text-brand-gold mobile-link">Projets</a>
@@ -419,371 +314,331 @@
     </div>
   </header>
 
-  <main id="main-content" class="relative z-10 pt-32 pb-20">
+  <main class="relative z-10 pt-32 pb-20">
     <div class="max-w-7xl mx-auto px-6">
       
-      <!-- Hero Section Modernisée -->
-      <header class="text-center mb-20 reveal">
+      <!-- Hero -->
+      <section class="text-center mb-20 reveal">
         <div class="badge mx-auto mb-6">
           <i class="fa-solid fa-globe"></i>
           Sites Vitrines Professionnels
         </div>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold mt-4 mb-6 font-display leading-tight tracking-tight">
-            Des Sites Vitrines qui
-            <span class="relative inline-block">
-              <span class="bg-gradient-to-r from-brand-gold via-yellow-300 to-brand-gold bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">Convertissent</span>
-              <svg class="absolute -bottom-1 md:-bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none">
-                <path d="M2 10C50 2 150 2 198 10" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </span>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mt-4 mb-6 font-display">
+          Votre <span class="bg-gradient-to-r from-brand-gold via-yellow-300 to-brand-gold bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">Présence en Ligne</span>
         </h1>
-        <p class="max-w-3xl mx-auto text-base sm:text-lg md:text-xl text-gray-400 leading-relaxed px-2">
-          Transformez votre vision en une <span class="text-white font-semibold">présence en ligne percutante</span>. Choisissez l'offre qui correspond à l'ambition de votre marque.
+        <p class="max-w-3xl mx-auto text-base sm:text-lg text-gray-400 mb-10">
+          Des sites vitrines rapides, modernes et responsifs pour transformer votre marque en ligne.
         </p>
-        
-        <!-- CTA rapides -->
-        <div class="flex flex-col sm:flex-row justify-center gap-4 mt-10 px-4 sm:px-0">
-          <a href="#tarifs" class="btn-modern btn-gold sm:max-w-xs text-sm sm:text-base">
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#tarifs" class="btn-modern btn-gold sm:max-w-xs text-sm">
             <i class="fa-solid fa-tags"></i>
             Voir les tarifs
           </a>
-          <a href="#devis-form" class="btn-modern bg-white/10 border border-white/20 text-white hover:bg-white/20 sm:max-w-xs text-sm sm:text-base">
+          <a href="#contact" class="btn-modern bg-white/10 border border-white/20 text-white hover:bg-white/20 sm:max-w-xs text-sm">
             <i class="fa-solid fa-paper-plane"></i>
             Demander un devis
           </a>
         </div>
-      </header>
+      </section>
 
-      <!-- Section: Ce qui est inclus -->
+      <!-- Caractéristiques -->
       <section class="mb-28 reveal" style="animation-delay: 0.2s;">
-        <div class="text-center mb-10 md:mb-14 px-2">
-          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-4 font-display">
-            Ce qui est <span class="bg-gradient-to-r from-brand-gold to-yellow-300 bg-clip-text text-transparent">Inclus</span> dans Chaque Site
+        <div class="text-center mb-14">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 font-display">
+            Inclus dans <span class="text-brand-gold">Chaque Offre</span>
           </h2>
-          <p class="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">Toutes nos offres incluent ces fonctionnalités essentielles pour votre réussite.</p>
         </div>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-            
-            <div class="benefit-card group">
-                <div class="benefit-icon text-brand-gold">
-                  <i class="fa-solid fa-mobile-screen"></i>
-                </div>
-                <h3 class="font-bold text-white text-xl mb-3 group-hover:text-brand-gold transition-colors">100% Responsive</h3>
-                <p class="text-sm text-gray-400 leading-relaxed">Votre site s'adapte parfaitement à tous les écrans : mobile, tablette et desktop.</p>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="feature-card">
+            <div class="w-12 h-12 rounded-lg bg-brand-gold/20 flex items-center justify-center mb-4 text-brand-gold text-xl">
+              <i class="fa-solid fa-mobile-screen"></i>
             </div>
-
-            <div class="benefit-card group">
-                <div class="benefit-icon text-brand-gold">
-                  <i class="fa-solid fa-bolt"></i>
-                </div>
-                <h3 class="font-bold text-white text-xl mb-3 group-hover:text-brand-gold transition-colors">Ultra Rapide</h3>
-                <p class="text-sm text-gray-400 leading-relaxed">Optimisé pour un chargement éclair. Score PageSpeed supérieur à 90/100.</p>
+            <h3 class="font-bold text-white mb-2">100% Responsive</h3>
+            <p class="text-sm text-gray-400">Parfait sur mobile, tablette et desktop</p>
+          </div>
+          <div class="feature-card">
+            <div class="w-12 h-12 rounded-lg bg-brand-gold/20 flex items-center justify-center mb-4 text-brand-gold text-xl">
+              <i class="fa-solid fa-bolt"></i>
             </div>
-
-            <div class="benefit-card group">
-                <div class="benefit-icon text-brand-gold">
-                  <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <h3 class="font-bold text-white text-xl mb-3 group-hover:text-brand-gold transition-colors">Sécurisé SSL</h3>
-                <p class="text-sm text-gray-400 leading-relaxed">Certificat HTTPS inclus pour protéger vos visiteurs et gagner en confiance.</p>
+            <h3 class="font-bold text-white mb-2">Ultra Rapide</h3>
+            <p class="text-sm text-gray-400">Score PageSpeed 90+/100</p>
+          </div>
+          <div class="feature-card">
+            <div class="w-12 h-12 rounded-lg bg-brand-gold/20 flex items-center justify-center mb-4 text-brand-gold text-xl">
+              <i class="fa-solid fa-shield-halved"></i>
             </div>
-
-            <div class="benefit-card group">
-                <div class="benefit-icon text-brand-gold">
-                  <i class="fa-solid fa-headset"></i>
-                </div>
-                <h3 class="font-bold text-white text-xl mb-3 group-hover:text-brand-gold transition-colors">Support Réactif</h3>
-                <p class="text-sm text-gray-400 leading-relaxed">Une équipe disponible pour vous accompagner après la livraison de votre projet.</p>
+            <h3 class="font-bold text-white mb-2">Sécurisé SSL</h3>
+            <p class="text-sm text-gray-400">Certificat HTTPS inclus</p>
+          </div>
+          <div class="feature-card">
+            <div class="w-12 h-12 rounded-lg bg-brand-gold/20 flex items-center justify-center mb-4 text-brand-gold text-xl">
+              <i class="fa-solid fa-headset"></i>
             </div>
-
+            <h3 class="font-bold text-white mb-2">Support 24/7</h3>
+            <p class="text-sm text-gray-400">Équipe réactive à votre service</p>
+          </div>
         </div>
       </section>
 
-      <!-- Section des Plans Tarifaires -->
+      <!-- Tarifs -->
       <section id="tarifs" class="mb-28 reveal" style="animation-delay: 0.4s;">
-        <div class="text-center mb-10 md:mb-14 px-2">
-          <h2 class="text-2xl sm:text-3xl md:text-5xl font-extrabold text-white mb-4 font-display">
+        <div class="text-center mb-14">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 font-display">
             Nos <span class="text-brand-gold">Formules</span>
           </h2>
-          <p class="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">Des solutions adaptées à chaque budget et chaque ambition.</p>
+          <p class="text-gray-400">Solutions adaptées à chaque budget et ambition</p>
         </div>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          
-          <!-- Plan 1 : ESSENTIELLE -->
-          <div class="pricing-card p-8" style="--accent-color: #facc15; --glow-color: rgba(250,204,21,0.2);">
-            <div class="mb-6">
-              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-brand-gold/30 to-brand-gold/10 flex items-center justify-center text-brand-gold text-2xl mb-4">
-                <i class="fa-solid fa-seedling"></i>
-              </div>
-              <h2 class="text-2xl font-bold text-brand-gold mb-2 font-display">Essentielle</h2>
-              <p class="text-sm text-gray-400 mb-6">Le meilleur départ pour les TPE et indépendants.</p>
-              <div class="mb-6">
-                <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
-                  $500 <span class="text-sm sm:text-lg font-medium text-gray-400">USD</span>
-                </p>
-              </div>
-              <div class="space-y-3">
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">1 Page (Landing Page)</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Design moderne & Responsive</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Optimisation SEO de base</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Formulaire de contact</span>
-                </div>
-                <div class="flex items-start gap-3 opacity-50">
-                  <i class="fa-solid fa-xmark text-gray-500 mt-1 text-sm"></i>
-                  <span class="text-gray-500 text-sm line-through">Blog / Actualités</span>
-                </div>
-              </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+          <!-- Essentielle -->
+          <div class="pricing-card p-8">
+            <div class="w-12 h-12 rounded-xl bg-brand-gold/20 flex items-center justify-center mb-4 text-brand-gold text-xl">
+              <i class="fa-solid fa-seedling"></i>
             </div>
-            <button onclick="openDevis('Essentielle')" class="btn-modern btn-red mt-4">
-              Choisir ce plan
-            </button>
+            <h3 class="text-2xl font-bold text-brand-gold mb-2">Essentielle</h3>
+            <p class="text-sm text-gray-400 mb-6">Pour TPE et indépendants</p>
+            <div class="mb-6">
+              <p class="text-3xl font-extrabold text-white">$500 <span class="text-sm text-gray-400">USD</span></p>
+            </div>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">1 Page Landing</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Design Moderne</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">SEO de base</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Formulaire contact</span>
+              </li>
+              <li class="flex items-start gap-3 opacity-50">
+                <i class="fa-solid fa-xmark text-gray-500 text-sm mt-1"></i>
+                <span class="text-sm text-gray-500 line-through">Système CMS</span>
+              </li>
+            </ul>
+            <a href="#contact" class="btn-modern btn-red text-sm">Choisir ce plan</a>
           </div>
 
-          <!-- Plan 2 : PREMIUM (Mis en avant) -->
-          <div class="pricing-card featured p-8" style="--accent-color: #facc15; --glow-color: rgba(250,204,21,0.3);">
-            <div class="absolute top-0 left-0 right-0">
-              <div class="text-center py-2 bg-gradient-to-r from-brand-gold to-yellow-400 text-brand-dark text-xs font-bold uppercase tracking-wider rounded-t-3xl">
-                <i class="fa-solid fa-star mr-1"></i> Le plus populaire
-              </div>
+          <!-- Premium -->
+          <div class="pricing-card featured p-8">
+            <div class="absolute top-0 left-0 right-0 bg-brand-gold text-brand-dark text-xs font-bold py-2 text-center uppercase">
+              ⭐ Populaire
             </div>
-            <div class="mb-6 pt-6">
-              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-brand-gold/30 to-brand-gold/10 flex items-center justify-center text-brand-gold text-2xl mb-4">
-                <i class="fa-solid fa-rocket"></i>
-              </div>
-              <h2 class="text-2xl font-bold text-brand-gold mb-2 font-display">Premium</h2>
-              <p class="text-sm text-gray-400 mb-6">L'offre complète pour PME et professionnels ambitieux.</p>
-              <div class="mb-6">
-                <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
-                  $1,000 <span class="text-sm sm:text-lg font-medium text-gray-400">USD</span>
-                </p>
-              </div>
-              <div class="space-y-3">
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Jusqu'à 5 pages professionnelles</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Système de gestion (CMS)</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Optimisation performances</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Blog / Actualités</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">1h de formation incluse</span>
-                </div>
-              </div>
+            <div class="w-12 h-12 rounded-xl bg-brand-gold/20 flex items-center justify-center mb-4 text-brand-gold text-xl mt-6">
+              <i class="fa-solid fa-rocket"></i>
             </div>
-            <button onclick="openDevis('Premium')" class="btn-modern btn-gold mt-4">
-              Choisir ce plan
-            </button>
+            <h3 class="text-2xl font-bold text-brand-gold mb-2">Premium</h3>
+            <p class="text-sm text-gray-400 mb-6">Pour PME ambitieuses</p>
+            <div class="mb-6">
+              <p class="text-3xl font-extrabold text-white">$1,000 <span class="text-sm text-gray-400">USD</span></p>
+            </div>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Jusqu'à 5 pages</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Système CMS inclus</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Blog/Actualités</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Optimisation SEO+</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">1h formation offerte</span>
+              </li>
+            </ul>
+            <a href="#contact" class="btn-modern btn-gold text-sm">Choisir ce plan</a>
           </div>
 
-          <!-- Plan 3 : PRESTIGE -->
-          <div class="pricing-card p-8" style="--accent-color: #5d1212; --glow-color: rgba(93,18,18,0.2);">
-            <div class="mb-6">
-              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-brand-red/30 to-brand-red/10 flex items-center justify-center text-brand-red text-2xl mb-4">
-                <i class="fa-solid fa-crown"></i>
-              </div>
-              <h2 class="text-2xl font-bold text-brand-gold mb-2 font-display">Prestige</h2>
-              <p class="text-sm text-gray-400 mb-6">Le site sur-mesure pour les structures exigeantes.</p>
-              <div class="mb-6">
-                <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
-                  5.600.000 <span class="text-sm sm:text-lg font-medium text-gray-400">FC</span>
-                  $2,000 <span class="text-sm sm:text-lg font-medium text-gray-400">USD</span>
-                </p>
-              <div class="space-y-3">
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Pages illimitées</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Multi-langue, portail client</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Design UX/UI personnalisé</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Intégration CRM / outils tiers</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-check text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Stratégie SEO avancée</span>
-                </div>
-              </div>
+          <!-- Prestige -->
+          <div class="pricing-card p-8">
+            <div class="w-12 h-12 rounded-xl bg-brand-gold/20 flex items-center justify-center mb-4 text-brand-gold text-xl">
+              <i class="fa-solid fa-crown"></i>
             </div>
-            <button onclick="openDevis('Prestige')" class="btn-modern btn-red mt-4">
-              Choisir ce plan
-            </button>
+            <h3 class="text-2xl font-bold text-brand-gold mb-2">Prestige</h3>
+            <p class="text-sm text-gray-400 mb-6">Pour structures exigeantes</p>
+            <div class="mb-6">
+              <p class="text-3xl font-extrabold text-white">$2,000 <span class="text-sm text-gray-400">USD</span></p>
+            </div>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Pages illimitées</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Multi-langue</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Design UX/UI custom</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Intégration CRM</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Stratégie SEO avancée</span>
+              </li>
+            </ul>
+            <a href="#contact" class="btn-modern btn-red text-sm">Choisir ce plan</a>
           </div>
-          
-          <!-- Plan 4 : SUR-MESURE -->
-          <div class="pricing-card p-8" style="--accent-color: #facc15; --glow-color: rgba(250,204,21,0.2);">
-            <div class="mb-6">
-              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-brand-gold/30 to-brand-gold/10 flex items-center justify-center text-brand-gold text-2xl mb-4">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-              </div>
-              <h2 class="text-2xl font-bold text-brand-gold mb-2 font-display">Sur-Mesure</h2>
-              <p class="text-sm text-gray-400 mb-6">Solution unique sans contraintes d'offre standard.</p>
-              <div class="mb-6">
-                <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
-                  Sur <span class="text-sm sm:text-lg font-medium text-gray-400">Devis</span>
-                </p>
-                <p class="text-xs text-gray-500 mt-1">Parlons de votre projet</p>
-              </div>
-              <div class="space-y-3">
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-star text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Projets complexes</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-star text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Applications Web</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-star text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Support technique dédié</span>
-                </div>
-                <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-star text-brand-gold mt-1 text-sm"></i>
-                  <span class="text-gray-300 text-sm">Fonctionnalités avancées</span>
-                </div>
-              </div>
+
+          <!-- Sur-Mesure -->
+          <div class="pricing-card p-8">
+            <div class="w-12 h-12 rounded-xl bg-brand-gold/20 flex items-center justify-center mb-4 text-brand-gold text-xl">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
             </div>
-            <button onclick="openDevis('Sur-Mesure')" class="btn-modern btn-red mt-4">
-              Demander un devis
-            </button>
+            <h3 class="text-2xl font-bold text-brand-gold mb-2">Sur-Mesure</h3>
+            <p class="text-sm text-gray-400 mb-6">Projets uniques</p>
+            <div class="mb-6">
+              <p class="text-3xl font-extrabold text-white">Devis</p>
+              <p class="text-xs text-gray-500">Parlons du projet</p>
+            </div>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-star text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Projets complexes</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-star text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Applications Web</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-star text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Support dédié</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-star text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Fonctionnalités avancées</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-star text-brand-gold text-sm mt-1"></i>
+                <span class="text-sm text-gray-300">Maintenance 1 an</span>
+              </li>
+            </ul>
+            <a href="#contact" class="btn-modern btn-red text-sm">Demander devis</a>
           </div>
         </div>
       </section>
 
-      <!-- Section: Notre Processus -->
-      <section class="mb-20 md:mb-28 reveal" style="animation-delay: 0.6s;">
-        <div class="cta-section rounded-2xl md:rounded-3xl p-6 sm:p-10 md:p-14">
+      <!-- Processus -->
+      <section class="mb-28 reveal" style="animation-delay: 0.6s;">
+        <div class="cta-section rounded-3xl p-10 md:p-16">
           <div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
             <div>
-              <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-4 font-display">
+              <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6">
                 Notre <span class="text-brand-gold">Processus</span>
               </h2>
-              <p class="text-gray-400 mb-8">De l'idée à la mise en ligne, nous vous accompagnons à chaque étape.</p>
-              
-              <div class="space-y-8">
-                <div class="process-step" data-step="1">
-                  <h3 class="font-bold text-white text-lg mb-2">Écoute & Brief</h3>
-                  <p class="text-gray-400 text-sm">Nous analysons vos besoins, votre identité et vos objectifs business.</p>
+              <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-brand-gold/30 flex items-center justify-center flex-shrink-0">
+                    <span class="text-brand-gold font-bold">01</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-white mb-1">Écoute & Brief</h3>
+                    <p class="text-sm text-gray-400">Analyse vos besoins et objectifs business</p>
+                  </div>
                 </div>
-                <div class="process-step" data-step="2">
-                  <h3 class="font-bold text-white text-lg mb-2">Design & Validation</h3>
-                  <p class="text-gray-400 text-sm">Création des maquettes et ajustements jusqu'à votre satisfaction.</p>
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-brand-gold/30 flex items-center justify-center flex-shrink-0">
+                    <span class="text-brand-gold font-bold">02</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-white mb-1">Design & Validation</h3>
+                    <p class="text-sm text-gray-400">Création de maquettes et ajustements</p>
+                  </div>
                 </div>
-                <div class="process-step" data-step="3">
-                  <h3 class="font-bold text-white text-lg mb-2">Développement</h3>
-                  <p class="text-gray-400 text-sm">Codage professionnel, optimisation SEO et tests de performance.</p>
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-brand-gold/30 flex items-center justify-center flex-shrink-0">
+                    <span class="text-brand-gold font-bold">03</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-white mb-1">Développement</h3>
+                    <p class="text-sm text-gray-400">Codage professionnel et optimisation</p>
+                  </div>
                 </div>
-                <div class="process-step" data-step="4">
-                  <h3 class="font-bold text-white text-lg mb-2">Mise en Ligne & Support</h3>
-                  <p class="text-gray-400 text-sm">Déploiement, formation et accompagnement post-lancement.</p>
-                </div>
-              </div>
-            </div>
-            
-            <div class="mt-10 md:mt-0">
-              <div class="relative">
-                <div class="absolute inset-0 bg-gradient-to-br from-brand-gold/20 to-brand-red/20 rounded-2xl md:rounded-3xl blur-3xl"></div>
-                <div class="relative glass-card p-6 md:p-8 rounded-2xl md:rounded-3xl border border-brand-gold/20">
-                  <div class="text-center">
-                    <div class="w-16 h-16 md:w-20 md:h-20 mx-auto rounded-full bg-brand-gold/20 flex items-center justify-center mb-4 md:mb-6">
-                      <i class="fa-solid fa-clock text-3xl md:text-4xl text-brand-gold"></i>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-2">Délai moyen</h3>
-                    <p class="text-4xl md:text-5xl font-extrabold text-brand-gold mb-2">7-14</p>
-                    <p class="text-gray-400 text-sm md:text-base">jours ouvrés</p>
-                    <div class="mt-4 md:mt-6 pt-4 md:pt-6 border-t border-white/10">
-                      <p class="text-xs md:text-sm text-gray-500">Selon la complexité du projet</p>
-                    </div>
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-brand-gold/30 flex items-center justify-center flex-shrink-0">
+                    <span class="text-brand-gold font-bold">04</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-white mb-1">Mise en Ligne</h3>
+                    <p class="text-sm text-gray-400">Déploiement et support post-lancement</p>
                   </div>
                 </div>
               </div>
             </div>
+            <div class="text-center">
+              <div class="inline-flex flex-col items-center">
+                <div class="w-24 h-24 rounded-full bg-brand-gold/20 flex items-center justify-center mb-6">
+                  <i class="fa-solid fa-clock text-4xl text-brand-gold"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">Délai Moyen</h3>
+                <p class="text-5xl font-extrabold text-brand-gold mb-2">7-14</p>
+                <p class="text-gray-400">jours ouvrés</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Section du Formulaire de Devis -->
-      <section id="devis-form" class="reveal" style="animation-delay: 0.8s;">
+      <!-- Contact -->
+      <section id="contact" class="reveal" style="animation-delay: 0.8s;">
         <div class="max-w-3xl mx-auto">
-          <div class="text-center mb-8 md:mb-10 px-2">
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-4 font-display">
-              Demandez votre <span class="text-brand-gold">Devis Personnalisé</span>
+          <div class="text-center mb-10">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 font-display">
+              Demandez votre <span class="text-brand-gold">Devis</span>
             </h2>
-            <p class="text-gray-400 text-sm sm:text-base">Remplissez ce formulaire et recevez votre devis sous 24h.</p>
+            <p class="text-gray-400">Réponse sous 24h</p>
           </div>
-          
-          <form class="glass-card p-5 sm:p-8 md:p-10 rounded-xl md:rounded-2xl space-y-5 md:space-y-6" onsubmit="handleFormSubmit(event)">
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+
+          <form class="glass-card p-8 rounded-2xl space-y-6" onsubmit="handleSubmit(event)">
+            <div class="grid md:grid-cols-2 gap-6">
               <div>
-                <label class="block text-xs sm:text-sm font-semibold text-brand-gold mb-2">Nom / Entreprise</label>
-                <input type="text" id="form-name" placeholder="Votre nom ou entreprise" required class="text-input w-full p-4" />
+                <label class="block text-sm font-semibold text-brand-gold mb-2">Nom/Entreprise</label>
+                <input type="text" placeholder="Votre nom" required class="text-input w-full p-4" />
               </div>
               <div>
                 <label class="block text-sm font-semibold text-brand-gold mb-2">Email</label>
-                <input type="email" id="form-email" placeholder="votre@email.com" required class="text-input w-full p-4" />
+                <input type="email" placeholder="votre@email.com" required class="text-input w-full p-4" />
               </div>
             </div>
-            
+
             <div>
-              <label class="block text-sm font-semibold text-brand-gold mb-2">Offre qui vous intéresse</label>
-              <select id="form-service" class="text-input w-full p-4">
-                <option value="" disabled selected>Choisissez une offre...</option>
-                <option value="Offre Essentielle">Essentielle - $500 USD</option>
-                <option value="Offre Premium">Premium - $1,000 USD</option>
-                <option value="Offre Prestige">Prestige - $2,000 USD</option>
-                <option value="Sur-Mesure">Sur-Mesure - Devis personnalisé</option>
+              <label class="block text-sm font-semibold text-brand-gold mb-2">Offre intéressée</label>
+              <select class="text-input w-full p-4">
+                <option>Choisissez une offre...</option>
+                <option>Essentielle - $500</option>
+                <option>Premium - $1,000</option>
+                <option>Prestige - $2,000</option>
+                <option>Sur-Mesure</option>
               </select>
             </div>
-            
+
             <div>
-              <label class="block text-sm font-semibold text-brand-gold mb-2">Décrivez votre projet</label>
-              <textarea id="form-message" placeholder="Parlez-nous de votre activité, vos objectifs et vos attentes..." required class="text-input w-full p-4 h-36"></textarea>
+              <label class="block text-sm font-semibold text-brand-gold mb-2">Votre message</label>
+              <textarea placeholder="Parlez-nous de votre projet..." required class="text-input w-full p-4 h-32"></textarea>
             </div>
-            
-            <div class="flex flex-col sm:flex-row justify-end gap-4 pt-4">
-              <button type="reset" class="px-8 py-3 rounded-xl border border-gray-700 text-gray-400 hover:text-white hover:border-white/50 transition duration-200">
-                Annuler
-              </button>
-              <button type="submit" class="btn-modern btn-gold max-w-xs">
-                <i class="fa-solid fa-paper-plane"></i>
-                Envoyer la demande
-              </button>
-            </div>
-            
-            <div id="form-toast" class="hidden mt-4 p-4 bg-green-900/50 text-green-300 border border-green-700 rounded-xl text-sm text-center">
-              <i class="fa-solid fa-check-circle mr-2"></i>
-              Message envoyé ! Nous vous recontacterons très vite.
-            </div>
+
+            <button type="submit" class="btn-modern btn-gold w-full text-sm">
+              <i class="fa-solid fa-paper-plane"></i>
+              Envoyer la demande
+            </button>
           </form>
         </div>
       </section>
@@ -791,105 +646,76 @@
     </div>
   </main>
 
-  <footer class="border-t border-white/10 bg-gradient-to-b from-black to-black/50 py-16">
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-gradient-to-b from-black to-black/50 py-16 mt-28">
     <div class="max-w-7xl mx-auto px-6">
-      <!-- Main Footer Grid -->
       <div class="grid md:grid-cols-4 gap-12 mb-12">
-        <!-- Brand Column -->
-        <div class="md:col-span-1">
+        <div>
           <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded-full border-2 border-brand-gold/50 bg-black overflow-hidden hover:scale-110 transition-transform">
-              <img src="../images/offbg.png" alt="Logo Optimum Entreprise" class="w-full h-full object-contain p-1" loading="lazy">
+            <div class="w-10 h-10 rounded-full border-2 border-brand-gold/50 bg-black overflow-hidden">
+              <img src="../images/offbg.png" alt="Logo" class="w-full h-full object-contain p-1" loading="lazy">
             </div>
-            <span class="font-display font-bold text-xl tracking-wider text-white">OPTIMUM</span>
+            <span class="font-display font-bold text-xl text-white">OPTIMUM</span>
           </div>
-          <p class="text-gray-400 text-sm leading-relaxed mb-6">Agence digitale créant des sites web vitrines professionnels et performants pour transforme votre présence en ligne.</p>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">Créateur de sites vitrines professionnels et performants pour transformer votre présence en ligne.</p>
           <div class="flex gap-4">
-            <a href="https://facebook.com/optimumentreprise" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center hover:bg-brand-gold hover:text-black transition-all duration-300">
+            <a href="https://facebook.com/optimumentreprise" target="_blank" class="w-10 h-10 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center hover:bg-brand-gold hover:text-black transition-all">
               <i class="fa-brands fa-facebook text-sm"></i>
             </a>
-            <a href="https://twitter.com/optimumrcdc" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center hover:bg-brand-gold hover:text-black transition-all duration-300">
+            <a href="https://twitter.com/optimumrcdc" target="_blank" class="w-10 h-10 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center hover:bg-brand-gold hover:text-black transition-all">
               <i class="fa-brands fa-twitter text-sm"></i>
             </a>
-            <a href="https://linkedin.com/company/optimum-entreprise" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center hover:bg-brand-gold hover:text-black transition-all duration-300">
+            <a href="https://linkedin.com/company/optimum-entreprise" target="_blank" class="w-10 h-10 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center hover:bg-brand-gold hover:text-black transition-all">
               <i class="fa-brands fa-linkedin text-sm"></i>
             </a>
           </div>
         </div>
 
-        <!-- Services -->
         <div>
           <h4 class="font-bold text-white mb-6 font-display text-lg">Services</h4>
           <ul class="space-y-3 text-sm">
-            <li><a href="./sitevi.html" class="text-gray-400 hover:text-brand-gold transition-colors inline-flex items-center gap-2 group">
-              <span class="w-1 h-1 bg-brand-gold rounded-full scale-0 group-hover:scale-100 transition-transform></span>
-              Sites Vitrines
-            </a></li>
-            <li><a href="./offres.html" class="text-gray-400 hover:text-brand-gold transition-colors inline-flex items-center gap-2 group">
-              <span class="w-1 h-1 bg-brand-gold rounded-full scale-0 group-hover:scale-100 transition-transform></span>
-              E-commerce
-            </a></li>
-            <li><a href="../../index.html#services" class="text-gray-400 hover:text-brand-gold transition-colors inline-flex items-center gap-2 group">
-              <span class="w-1 h-1 bg-brand-gold rounded-full scale-0 group-hover:scale-100 transition-transform></span>
-              Apps Mobiles
-            </a></li>
-            <li><a href="../../index.html#services" class="text-gray-400 hover:text-brand-gold transition-colors inline-flex items-center gap-2 group">
-              <span class="w-1 h-1 bg-brand-gold rounded-full scale-0 group-hover:scale-100 transition-transform></span>
-              SEO & Marketing
-            </a></li>
+            <li><a href="./sitevi.html" class="text-gray-400 hover:text-brand-gold transition-colors">Sites Vitrines</a></li>
+            <li><a href="../../index.html#services" class="text-gray-400 hover:text-brand-gold transition-colors">Offres Spécialisées</a></li>
+            <li><a href="./programmation.html" class="text-gray-400 hover:text-brand-gold transition-colors">Formations</a></li>
+            <li><a href="../../index.html#services" class="text-gray-400 hover:text-brand-gold transition-colors">SEO & Marketing</a></li>
           </ul>
         </div>
 
-        <!-- Portfolio -->
         <div>
           <h4 class="font-bold text-white mb-6 font-display text-lg">Portfolio</h4>
           <ul class="space-y-3 text-sm">
-            <li><a href="../../index.html#projets" class="text-gray-400 hover:text-brand-gold transition-colors inline-flex items-center gap-2 group">
-              <span class="w-1 h-1 bg-brand-gold rounded-full scale-0 group-hover:scale-100 transition-transform></span>
-              Nos Projets
-            </a></li>
-            <li><a href="../../index.html#projets" class="text-gray-400 hover:text-brand-gold transition-colors inline-flex items-center gap-2 group">
-              <span class="w-1 h-1 bg-brand-gold rounded-full scale-0 group-hover:scale-100 transition-transform></span>
-              Case Studies
-            </a></li>
-            <li><a href="./contact.html" class="text-gray-400 hover:text-brand-gold transition-colors inline-flex items-center gap-2 group">
-              <span class="w-1 h-1 bg-brand-gold rounded-full scale-0 group-hover:scale-100 transition-transform></span>
-              Témoignages
-            </a></li>
-            <li><a href="./contact.html" class="text-gray-400 hover:text-brand-gold transition-colors inline-flex items-center gap-2 group">
-              <span class="w-1 h-1 bg-brand-gold rounded-full scale-0 group-hover:scale-100 transition-transform></span>
-              Contact
-            </a></li>
+            <li><a href="../../index.html#projets" class="text-gray-400 hover:text-brand-gold transition-colors">Nos Projets</a></li>
+            <li><a href="../../index.html#projets" class="text-gray-400 hover:text-brand-gold transition-colors">Témoignages</a></li>
+            <li><a href="./contact.html" class="text-gray-400 hover:text-brand-gold transition-colors">Nous Contacter</a></li>
+            <li><a href="./contact.html" class="text-gray-400 hover:text-brand-gold transition-colors">Blog</a></li>
           </ul>
         </div>
 
-        <!-- Contact -->
         <div>
           <h4 class="font-bold text-white mb-6 font-display text-lg">Contact</h4>
           <ul class="space-y-4 text-sm text-gray-400">
             <li class="flex items-center gap-2">
               <i class="fa-solid fa-phone text-brand-gold"></i>
-              <a href="tel:+243840665620" class="hover:text-brand-gold transition-colors">+243 84 066 56 20</a>
+              <a href="tel:+243840665620" class="hover:text-brand-gold">+243 84 066 56 20</a>
             </li>
             <li class="flex items-center gap-2">
               <i class="fa-solid fa-envelope text-brand-gold"></i>
-              <a href="mailto:optimumentreprise1@gmail.com" class="hover:text-brand-gold transition-colors">Email</a>
+              <a href="mailto:optimumentreprise1@gmail.com" class="hover:text-brand-gold">Email</a>
             </li>
             <li class="flex items-start gap-2">
               <i class="fa-solid fa-map-pin text-brand-gold mt-0.5"></i>
-              <span>7 Avenue KIWELE, N°27<br>Makiso, Kisangani, RDC</span>
+              <span>Kisangani, RDC</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Divider -->
       <div class="border-t border-white/10 py-8">
         <div class="flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-gray-500">
-          <div>&copy; <span id="year"></span> Optimum Entreprise. Tous droits réservés.</div>
+          <div>&copy; <span id="year">2025</span> Optimum Entreprise</div>
           <div class="flex gap-6">
             <a href="#" class="hover:text-brand-gold transition-colors">Politique de Confidentialité</a>
-            <a href="#" class="hover:text-brand-gold transition-colors">Conditions d'Utilisation</a>
+            <a href="#" class="hover:text-brand-gold transition-colors">Conditions</a>
           </div>
         </div>
       </div>
@@ -899,87 +725,51 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // --- HEADER SCROLL ---
+    // Header scroll
     const header = document.getElementById('header');
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
+      header.classList.toggle('scrolled', window.scrollY > 50);
     });
 
-    // --- MENU MOBILE ---
+    // Mobile menu
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const closeMobileMenu = document.getElementById('close-mobile-menu');
     const mobileLinks = document.querySelectorAll('.mobile-link');
 
     function toggleMobileMenu() {
-        const isOpen = !mobileMenu.classList.contains('translate-x-full');
-        if(isOpen) {
-            mobileMenu.classList.add('translate-x-full');
-            mobileMenu.setAttribute('aria-hidden', 'true');
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        } else {
-            mobileMenu.classList.remove('translate-x-full');
-            mobileMenu.setAttribute('aria-hidden', 'false');
-            mobileMenuBtn.setAttribute('aria-expanded', 'true');
-        }
+      const isOpen = !mobileMenu.classList.contains('translate-x-full');
+      if (isOpen) {
+        mobileMenu.classList.add('translate-x-full');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      } else {
+        mobileMenu.classList.remove('translate-x-full');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
     }
 
-    if(mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-    if(closeMobileMenu) closeMobileMenu.addEventListener('click', toggleMobileMenu);
+    mobileMenuBtn?.addEventListener('click', toggleMobileMenu);
+    closeMobileMenu?.addEventListener('click', toggleMobileMenu);
     mobileLinks.forEach(l => l.addEventListener('click', toggleMobileMenu));
-    
-    // --- REVEAL ANIMATION ---
+
+    // Reveal animation
     const revealElements = document.querySelectorAll('.reveal');
-    
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('active');
       });
     }, { threshold: 0.1 });
-
     revealElements.forEach(el => revealObserver.observe(el));
-    
-    // --- OPEN DEVIS ---
-    function openDevis(plan){
-      const sel = document.getElementById('form-service');
-      if(sel) {
-        if(plan === 'Sur-Mesure') {
-          sel.value = 'Sur-Mesure';
-        } else {
-          sel.value = 'Offre ' + plan;
-        }
-      }
-      const target = document.getElementById('devis-form');
-      if(target) target.scrollIntoView({behavior:'smooth'});
-    }
 
-    // --- FORM SUBMIT ---
-    function handleFormSubmit(e) {
+    // Form submit
+    function handleSubmit(e) {
       e.preventDefault();
-      const form = e.target;
-      const btn = form.querySelector('button[type="submit"]');
-      const toast = document.getElementById('form-toast');
-      const originalHTML = btn.innerHTML;
-      
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Envoi...';
-      btn.disabled = true;
-
+      const btn = e.target.querySelector('button');
+      btn.textContent = '✓ Envoyé!';
       setTimeout(() => {
-          toast.classList.remove('hidden');
-          form.reset();
-          btn.innerHTML = originalHTML;
-          btn.disabled = false;
-          
-          setTimeout(() => {
-              toast.classList.add('hidden');
-          }, 4000);
-      }, 1500);
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Envoyer la demande';
+        e.target.reset();
+      }, 2000);
     }
   </script>
 </body>
