@@ -8,3 +8,6 @@ Les pages HTML générées sont versionnées et servies sans backend ni dépenda
 - Aucune demande n'est envoyée automatiquement ni aucun paiement accepté. Le formulaire prépare des liens WhatsApp et e-mail pour un envoi manuel par le visiteur.
 - Les URLs existantes et les ancres du catalogue sont conservées, y compris les trois routes de formation auparavant vides. Les pages d'alias pointent vers leurs URL canoniques.
 - Test local : démarrer `python -m http.server 8879 --bind 127.0.0.1` puis `python tools/test_storefront.py` avec Playwright, lxml et Chromium installés. `CHROMIUM_PATH` peut sélectionner un navigateur de test. Aucun message n'est envoyé pendant le test.
+
+## Photographies originales
+Les 12 visuels dans `frontend/images/illustrations/` ont été créés pour cette refonte avec génération d'images, puis optimisés en WebP. Les personnes et établissements illustrés sont fictifs; les références client réelles restent les captures de leurs sites, séparées des photos d'ambiance. Aucune licence de stock externe n'est nécessaire.
