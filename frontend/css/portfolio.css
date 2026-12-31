@@ -1,0 +1,38 @@
+/* Self-contained portfolio styling; intentionally scoped to the existing #projets section. */
+#projets {box-sizing:border-box;position:relative;isolation:isolate;padding:clamp(70px,9vw,132px) 0;color:#fff;background:linear-gradient(180deg,transparent,rgba(93,18,18,.10),transparent);overflow:hidden}
+#projets *,#projets *::before,#projets *::after {box-sizing:border-box}
+#projets .oe-portfolio-inner{width:min(1280px,100%);padding-inline:clamp(18px,2.5vw,32px);margin-inline:auto;position:relative;z-index:1}
+#projets .oe-portfolio-header{text-align:center;margin:0 auto clamp(38px,5vw,66px);max-width:800px}
+#projets .oe-kicker{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid rgba(250,204,21,.3);background:rgba(250,204,21,.09);color:#facc15;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:9px 15px;line-height:1.45;margin-bottom:22px}
+#projets .oe-title{font-family:"Space Grotesk","Segoe UI",sans-serif;font-size:clamp(34px,5vw,62px);line-height:1.1;font-weight:700;letter-spacing:-.035em;margin:0 0 20px;color:#fff}
+#projets .oe-lead{font-family:Inter,"Segoe UI",sans-serif;font-size:clamp(15px,1.6vw,19px);line-height:1.65;color:#d1d5db;margin:0}
+#projets .oe-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,30px);align-items:stretch;margin-bottom:36px}
+#projets .oe-project-card{display:flex;min-width:0;flex-direction:column;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.14);border-radius:22px;overflow:hidden;transition:border-color .2s ease}
+#projets .oe-project-card:hover,#projets .oe-project-card:focus-within{border-color:rgba(250,204,21,.65)}
+#projets .oe-project-media{margin:0;min-width:0;background:#141414;border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden}
+#projets .oe-browser{display:flex;align-items:center;gap:5px;padding:7px 12px;background:#1b1b1b;min-height:25px}
+#projets .oe-browser-dot{width:6px;height:6px;flex:none;border-radius:100%;background:#676767}
+#projets .oe-domain{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bbb;font-size:10px;margin-left:8px}
+#projets .oe-project-image{width:100%;height:auto;aspect-ratio:2/1;display:block;object-fit:cover;object-position:top;background:#171717}
+#projets .oe-caption{font-size:11px;color:#b8b8b8;line-height:1.4;margin:0;padding:8px 12px}
+#projets .oe-project-body{padding:clamp(18px,2.25vw,27px);display:flex;flex:1;flex-direction:column;min-width:0;gap:0}
+#projets .oe-project-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.11em;margin-bottom:12px}
+#projets .oe-label{color:#facc15}
+#projets .oe-muted{color:#aaa}
+#projets .oe-project-title{font-family:"Space Grotesk","Segoe UI",sans-serif;color:#fff;font-size:clamp(23px,2.1vw,30px);font-weight:700;line-height:1.2;margin:0 0 10px}
+#projets .oe-project-desc{font-family:Inter,"Segoe UI",sans-serif;font-size:14px;line-height:1.65;color:#d1d5db;margin:0 0 17px}
+#projets .oe-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px}
+#projets .oe-tag{padding:4px 9px;color:#facc15;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.25);border-radius:20px;font-size:11px;line-height:1.5}
+#projets .oe-project-link{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:9px;text-decoration:none;color:#facc15;border-radius:10px;border:1px solid rgba(250,204,21,.4);padding:12px 15px;font-size:14px;font-weight:700;line-height:1.4;background:transparent;min-height:48px}
+#projets .oe-project-link:hover{background:rgba(250,204,21,.10);color:#ffda43}
+#projets .oe-external,#projets .oe-arrow{font-size:20px;line-height:1}
+#projets .oe-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,3vw,40px);border:1px solid rgba(250,204,21,.23);background:linear-gradient(125deg,rgba(93,18,18,.25),rgba(250,204,21,.045));border-radius:22px}
+#projets .oe-banner-kicker{color:#facc15;font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;margin:0 0 10px}
+#projets .oe-banner-title{font-family:"Space Grotesk","Segoe UI",sans-serif;font-size:clamp(24px,3vw,33px);line-height:1.2;color:#fff;font-weight:700;margin:0 0 12px}
+#projets .oe-banner-desc{margin:0;color:#d1d5db;font-size:15px;line-height:1.7}
+#projets .oe-banner-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:12px;background:#facc15;color:#050505;text-decoration:none;font-weight:700;padding:14px 23px;min-height:48px;flex-shrink:0}
+#projets .oe-banner-link:hover{background:#ffdf50;color:#050505}
+#projets a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:1000px){#projets .oe-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#projets .oe-project-grid{grid-template-columns:minmax(0,1fr)}#projets .oe-banner{align-items:flex-start;flex-direction:column}#projets .oe-banner-link{width:100%}}
+@media(prefers-reduced-motion:reduce){#projets .oe-project-card{transition:none}}

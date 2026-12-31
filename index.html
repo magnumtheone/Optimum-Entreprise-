@@ -33,6 +33,7 @@
     
     <!-- CSS Principal -->
     <link rel="stylesheet" href="./frontend/css/main.css">
+    <link rel="stylesheet" href="./frontend/css/portfolio.css">
     
     <!-- Tailwind CSS (CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -758,143 +759,83 @@ esoin spécifiques des entreprises et ONG. Support et maintenance garantis.</p>
         </div>
     </section>
 
-    <!-- Projects / Portfolio Section - Modernisée -->
-    <section id="projets" class="py-32 relative bg-gradient-to-b from-transparent via-brand-red/5 to-transparent">
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <!-- Section Header -->
-            <div class="text-center mb-20 reveal">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold text-xs font-bold tracking-wider uppercase mb-6">
-                    <i class="fa-solid fa-trophy"></i>
-                    <span>Nos Réalisations</span>
+    <!-- Projects / Portfolio — réalisations publiques vérifiables (2027) -->
+    <section id="projets" class="oe-portfolio" aria-labelledby="projets-title">
+        <div class="oe-portfolio-inner">
+            <div class="oe-portfolio-header">
+                <div class="oe-kicker">
+                    <span class="oe-kicker-icon" aria-hidden="true">◆</span><span>Portfolio · Réalisations sélectionnées</span>
                 </div>
-                <h2 class="font-display text-5xl md:text-6xl font-bold mb-6 text-white">Des Projets Qui Marquent les Esprits</h2>
-                <p class="text-gray-400 max-w-3xl mx-auto text-lg">De la plateforme E-commerce complexe à l'application mobile sophistiquée, découvrez comment nous aidons nos clients à dépasser leurs attentes.</p>
+                <h2 id="projets-title" class="oe-title">Du besoin à la réalisation.</h2>
+                <p class="oe-lead">Découvrez trois projets publics de notre équipe à Kisangani. Des sites pensés pour présenter une activité, faciliter l'accès à l'information et ouvrir un véritable parcours de contact.</p>
             </div>
-
-            <!-- Projects Grid -->
-            <div class="grid md:grid-cols-2 gap-8 mb-12">
-                <!-- Project 1 -->
-                <div class="group reveal cursor-pointer">
-                    <div class="relative h-80 rounded-3xl overflow-hidden glass-card border border-white/10 group-hover:border-brand-gold/40 transition-all duration-300 mb-6">
-                        <!-- Background -->
-                        <div class="absolute inset-0 bg-gradient-to-br from-brand-gold/20 to-brand-red/20"></div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="text-center">
-                                <i class="fa-solid fa-shopping-cart text-6xl text-brand-gold/30 mb-4"></i>
-                                <p class="text-white/50 font-display text-2xl font-bold">Plateforme E-Commerce</p>
-                            </div>
+            <div class="oe-project-grid">
+                <article class="oe-project-card">
+                    <figure class="oe-project-media">
+                        <div class="oe-browser" aria-hidden="true">
+                            <span class="oe-browser-dot"></span><span class="oe-browser-dot"></span><span class="oe-browser-dot"></span>
+                            <span class="oe-domain">glodi-vip.com</span>
                         </div>
-                        
-                        <!-- Overlay au hover -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-end p-6">
-                            <p class="text-brand-gold font-bold text-sm uppercase tracking-wider mb-2">Momentanément indisponible</p>
-                            <i class="fa-solid fa-arrow-right text-brand-gold text-2xl group-hover:translate-x-2 transition-transform"></i>
-                        </div>
+                        <img class="oe-project-image" src="./frontend/images/portfolio/glodi.webp" alt="Aperçu du site de l’Hôtel Glodi VIP, version antérieure" loading="lazy" decoding="async">
+                        <figcaption class="oe-caption">Aperçu d’une version antérieure du site</figcaption>
+                    </figure>
+                    <div class="oe-project-body">
+                        <div class="oe-project-meta"><span class="oe-label">HÔTELLERIE</span><span class="oe-muted">01</span></div>
+                        <h3 class="oe-project-title">Hôtel Glodi VIP</h3>
+                        <p class="oe-project-desc">Mettre en valeur les chambres, le restaurant et les espaces professionnels, avec un parcours simple vers les demandes de réservation.</p>
+                        <div class="oe-tags"><span class="oe-tag">Vitrine hôtelière</span><span class="oe-tag">Galeries</span><span class="oe-tag">Réservation</span></div>
+                        <a href="https://www.glodi-vip.com/" aria-label="Visiter le site public : Hôtel Glodi VIP (nouvel onglet)" target="_blank" rel="noopener noreferrer" class="oe-project-link">
+                            <span>Visiter le site public</span><span class="oe-external" aria-hidden="true">↗</span>
+                        </a>
                     </div>
-                    <div>
-                        <h3 class="text-xl font-bold mb-2 group-hover:text-brand-gold transition-colors">Plateforme E-Commerce B2C</h3>
-                        <p class="text-gray-400 text-sm mb-4">Intégration paiement, panier multi-devise et gestion d'inventaire avancée pour un leader en mode africaine.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">Web Development</span>
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">E-Commerce</span>
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">UX/UI</span>
+                </article>
+                <article class="oe-project-card">
+                    <figure class="oe-project-media">
+                        <div class="oe-browser" aria-hidden="true">
+                            <span class="oe-browser-dot"></span><span class="oe-browser-dot"></span><span class="oe-browser-dot"></span>
+                            <span class="oe-domain">house-servicerdc.com</span>
                         </div>
+                        <img class="oe-project-image" src="./frontend/images/portfolio/house.webp" alt="Aperçu du site House Service, version antérieure" loading="lazy" decoding="async">
+                        <figcaption class="oe-caption">Aperçu d’une version antérieure du site</figcaption>
+                    </figure>
+                    <div class="oe-project-body">
+                        <div class="oe-project-meta"><span class="oe-label">SERVICES</span><span class="oe-muted">02</span></div>
+                        <h3 class="oe-project-title">House Service S.A.S</h3>
+                        <p class="oe-project-desc">Structurer le catalogue des services, les informations de recrutement et les partenariats, puis orienter clairement les visiteurs vers une demande de devis.</p>
+                        <div class="oe-tags"><span class="oe-tag">Site institutionnel</span><span class="oe-tag">Catalogue</span><span class="oe-tag">Devis</span></div>
+                        <a href="https://house-servicerdc.com/" aria-label="Visiter le site public : House Service S.A.S (nouvel onglet)" target="_blank" rel="noopener noreferrer" class="oe-project-link">
+                            <span>Visiter le site public</span><span class="oe-external" aria-hidden="true">↗</span>
+                        </a>
                     </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="group reveal delay-100 cursor-pointer">
-                    <div class="relative h-80 rounded-3xl overflow-hidden glass-card border border-white/10 group-hover:border-brand-gold/40 transition-all duration-300 mb-6">
-                        <!-- Background -->
-                        <div class="absolute inset-0 bg-gradient-to-br from-brand-red/20 to-brand-gold/20"></div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="text-center">
-                                <i class="fa-solid fa-mobile-screen text-6xl text-brand-gold/30 mb-4"></i>
-                                <p class="text-white/50 font-display text-2xl font-bold">Application Mobile</p>
-                            </div>
+                </article>
+                <article class="oe-project-card">
+                    <figure class="oe-project-media">
+                        <div class="oe-browser" aria-hidden="true">
+                            <span class="oe-browser-dot"></span><span class="oe-browser-dot"></span><span class="oe-browser-dot"></span>
+                            <span class="oe-domain">college-maele.com</span>
                         </div>
-                        
-                        <!-- Overlay au hover -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-end p-6">
-                            <p class="text-brand-gold font-bold text-sm uppercase tracking-wider mb-2">Momentanément indisponible</p>
-                            <i class="fa-solid fa-arrow-right text-brand-gold text-2xl group-hover:translate-x-2 transition-transform"></i>
-                        </div>
+                        <img class="oe-project-image" src="./frontend/images/portfolio/maele.webp" alt="Aperçu du site du Collège Maele, version antérieure" loading="lazy" decoding="async">
+                        <figcaption class="oe-caption">Aperçu d’une version antérieure du site</figcaption>
+                    </figure>
+                    <div class="oe-project-body">
+                        <div class="oe-project-meta"><span class="oe-label">ÉDUCATION</span><span class="oe-muted">03</span></div>
+                        <h3 class="oe-project-title">Collège Maele</h3>
+                        <p class="oe-project-desc">Rendre accessibles la présentation du collège, les parcours scolaires, les actualités et les informations utiles aux familles.</p>
+                        <div class="oe-tags"><span class="oe-tag">Site scolaire</span><span class="oe-tag">Actualités</span><span class="oe-tag">Information</span></div>
+                        <a href="https://college-maele.com/" aria-label="Visiter le site public : Collège Maele (nouvel onglet)" target="_blank" rel="noopener noreferrer" class="oe-project-link">
+                            <span>Visiter le site public</span><span class="oe-external" aria-hidden="true">↗</span>
+                        </a>
                     </div>
-                    <div>
-                        <h3 class="text-xl font-bold mb-2 group-hover:text-brand-gold transition-colors">App Mobile Services - iOS & Android</h3>
-                        <p class="text-gray-400 text-sm mb-4">Application géolocalisation, notifications push et sync temps réel pour une plateforme leader de services urbains.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">Mobile Dev</span>
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">iOS/Android</span>
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">Backend</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="group reveal delay-200 cursor-pointer">
-                    <div class="relative h-80 rounded-3xl overflow-hidden glass-card border border-white/10 group-hover:border-brand-gold/40 transition-all duration-300 mb-6">
-                        <!-- Background -->
-                        <div class="absolute inset-0 bg-gradient-to-br from-brand-gold/15 to-brand-red/25"></div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="text-center">
-                                <i class="fa-solid fa-chart-line text-6xl text-brand-gold/30 mb-4"></i>
-                                <p class="text-white/50 font-display text-2xl font-bold">Dashboard Analytique</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Overlay au hover -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-end p-6">
-                            <p class="text-brand-gold font-bold text-sm uppercase tracking-wider mb-2">Momentanément indisponible</p>
-                            <i class="fa-solid fa-arrow-right text-brand-gold text-2xl group-hover:translate-x-2 transition-transform"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold mb-2 group-hover:text-brand-gold transition-colors">Dashboard Analytique Temps Réel</h3>
-                        <p class="text-gray-400 text-sm mb-4">Visualisation de données complexes avec graphiques animés et export multi-format pour consultant financier.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">Web App</span>
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">Data Viz</span>
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">Analytics</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="group reveal delay-100 cursor-pointer">
-                    <div class="relative h-80 rounded-3xl overflow-hidden glass-card border border-white/10 group-hover:border-brand-gold/40 transition-all duration-300 mb-6">
-                        <!-- Background -->
-                        <div class="absolute inset-0 bg-gradient-to-br from-brand-red/20 to-brand-gold/15"></div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="text-center">
-                                <i class="fa-solid fa-lock text-6xl text-brand-gold/30 mb-4"></i>
-                                <p class="text-white/50 font-display text-2xl font-bold">Système d'Authentification</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Overlay au hover -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-end p-6">
-                            <p class="text-brand-gold font-bold text-sm uppercase tracking-wider mb-2">Momentanément indisponible</p>
-                            <i class="fa-solid fa-arrow-right text-brand-gold text-2xl group-hover:translate-x-2 transition-transform"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold mb-2 group-hover:text-brand-gold transition-colors">Système Sécurisé Multi-Tenant</h3>
-                        <p class="text-gray-400 text-sm mb-4">Architecture SaaS sécurisée avec OAuth2, 2FA et gestion granulaire des permissions pour plateforme éducative.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">Backend</span>
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">Sécurité</span>
-                            <span class="px-3 py-1 text-xs bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded-full">SaaS</span>
-                        </div>
-                    </div>
-                </div>
+                </article>
             </div>
-
-            <!-- View All CTA -->
-            <div class="text-center reveal">
-                <a href="#projets" class="inline-flex items-center gap-3 px-8 py-4 border-2 border-brand-gold text-brand-gold rounded-xl hover:bg-brand-gold/10 hover:shadow-[0_0_30px_rgba(250,204,21,0.2)] transition-all duration-300 font-bold group">
-                    <span>Voir tous les projets</span>
-                    <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+            <div class="oe-banner">
+                <div>
+                    <p class="oe-banner-kicker">Votre projet, notre prochaine réalisation</p>
+                    <h3 class="oe-banner-title">Et si nous parlions de votre activité ?</h3>
+                    <p class="oe-banner-desc">Présentez-nous votre besoin. Nous vous aiderons à définir la solution adaptée.</p>
+                </div>
+                <a href="#devis" class="oe-banner-link">
+                    <span>Demander un devis</span><span class="oe-arrow" aria-hidden="true">→</span>
                 </a>
             </div>
         </div>
