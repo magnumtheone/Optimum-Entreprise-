@@ -30,6 +30,9 @@
   });
   const form=document.querySelector('#quote-form');if(!form)return;
   const data=window.OPTIMUM_CATALOG||{}, service=form.elements.service,plan=form.elements.plan,selection=document.querySelector('#selection'),review=document.querySelector('#review');
+  const params=new URLSearchParams(location.search);
+  const intent=form.elements.intent, notice=document.querySelector('#request-notice'), heading=document.querySelector('#request-heading'), submit=document.querySelector('#submit-label');
+  intent.value=params.get('intent')==='commande'?'commande':'devis';
   function plans(wanted=''){
     plan.replaceChildren(new Option('À déterminer ensemble',''));
     for(const [name,price] of data[service.value]?.plans||[])plan.add(new Option(name+' · '+price,name));
@@ -37,23 +40,39 @@
     updateSummary();
   }
   function updateSummary(){
-    if(!service.value){selection.hidden=true;return;}
+    const order=intent.value==='commande';
     const v=data[service.value]?.plans?.find(x=>x[0]===plan.value);
+    heading.textContent=order?'Préparez votre commande':'Préparez votre devis';
+    submit.textContent=order?'Préparer ma commande':'Préparer mon devis';
+    plan.required=order&&Boolean(data[service.value]?.plans?.length);
+    document.querySelector('#plan-label').textContent=plan.required?'Formule *':'Formule';
+    document.querySelector('#budget-field').hidden=order;
+    form.elements.budget.disabled=order;
+    form.elements.message.required=!order;
+    document.querySelector('#message-label').textContent=order?'Précisions sur votre commande (facultatif)':'Décrivez votre projet *';
+    notice.hidden=!order;
+    notice.textContent=order?(v&&v[1]==='Sur devis'?'Le tarif de cette formule sera défini avec Optimum avant confirmation. Aucun paiement sur le site.':'Votre commande est une demande à confirmer par Optimum. Aucun paiement sur le site.'):'';
+    if(!service.value){selection.hidden=true;return;}
     selection.textContent='Votre choix : '+service.value+(v?' · '+v[0]+' · '+v[1]:'');selection.hidden=false;
   }
-  const params=new URLSearchParams(location.search);
   if([...service.options].some(o=>o.value===params.get('service')))service.value=params.get('service');
   plans(params.get('plan')||'');
   service.addEventListener('change',()=>plans());plan.addEventListener('change',updateSummary);
+  form.querySelectorAll('[name=intent]').forEach(el=>el.addEventListener('change',updateSummary));
   form.addEventListener('input',()=>{review.hidden=true});
   form.addEventListener('submit',e=>{
     e.preventDefault();if(!form.reportValidity())return;
-    const f=new FormData(form), v=data[f.get('service')]?.plans?.find(x=>x[0]===f.get('plan'));
-    const lines=['Bonjour Optimum Entreprise,','Je souhaite obtenir une proposition.','','Solution : '+f.get('service'),'Formule : '+(f.get('plan')||'À définir')+(v?' ('+v[1]+')':''),'Nom / organisation : '+f.get('nom'), 'Téléphone : '+(f.get('phone')||'Non renseigné'),'E-mail : '+(f.get('email')||'Non renseigné'),'Budget : '+f.get('budget'),'','Projet : '+f.get('message')];
+    const f=new FormData(form), order=f.get('intent')==='commande', v=data[f.get('service')]?.plans?.find(x=>x[0]===f.get('plan'));
+    const kind=order?'Demande de commande':'Demande de devis';
+    const lines=['Bonjour Optimum Entreprise,',order?'Je souhaite commander la formule ci-dessous. Merci de me confirmer les modalités et le tarif définitif.':'Je souhaite obtenir un devis personnalisé.','','Type : '+kind,'Solution : '+f.get('service'),'Formule : '+(f.get('plan')||'À définir')+(v?' ('+v[1]+')':''),'Nom / organisation : '+f.get('nom'),'Téléphone : '+(f.get('phone')||'Non renseigné'),'E-mail : '+(f.get('email')||'Non renseigné')];
+    if(!order)lines.push('Budget : '+f.get('budget'));
+    lines.push('',(order?'Précisions : ':'Projet : ')+(f.get('message')||'Aucune précision'));
     const msg=lines.join('\n');
+    document.querySelector('#review-heading').textContent=order?'Votre demande de commande est prête':'Votre demande de devis est prête';
+    document.querySelector('#review-notice').textContent=order?'Vérifiez votre commande, puis envoyez-la par WhatsApp ou e-mail. Elle ne sera confirmée qu’après accord avec Optimum.':'Vérifiez votre demande, puis envoyez-la par WhatsApp ou e-mail.';
     document.querySelector('#message-preview').textContent=msg;
     document.querySelector('#send-wa').href='https://wa.me/243840665620?text='+encodeURIComponent(msg);
-    document.querySelector('#send-email').href='mailto:optimumentreprise1@gmail.com?subject='+encodeURIComponent('Demande — '+f.get('service'))+'&body='+encodeURIComponent(msg);
+    document.querySelector('#send-email').href='mailto:optimumentreprise1@gmail.com?subject='+encodeURIComponent(kind+' — '+f.get('service'))+'&body='+encodeURIComponent(msg);
     review.hidden=false;review.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
   });
   document.querySelector('#edit-message')?.addEventListener('click',()=>{review.hidden=true;form.elements.message.focus()});

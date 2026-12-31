@@ -11,3 +11,5 @@ Les pages HTML générées sont versionnées et servies sans backend ni dépenda
 
 ## Photographies originales
 Les 12 visuels dans `frontend/images/illustrations/` ont été créés pour cette refonte avec génération d'images, puis optimisés en WebP. Les personnes et établissements illustrés sont fictifs; les références client réelles restent les captures de leurs sites, séparées des photos d'ambiance. Aucune licence de stock externe n'est nécessaire.
+
+Chaque formule comporte deux actions distinctes : **Commander** (parcours de commande / inscription à confirmer) et **Demander un devis**. La query `intent` initialise le mode de demande, en plus du service et de la formule. Le récapitulatif et le sujet du message sont adaptés à la démarche ; les offres sur devis ne sont jamais présentées comme des achats déjà confirmés.
