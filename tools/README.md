@@ -1,0 +1,10 @@
+# Optimum Entreprise — storefront statique
+
+Les pages HTML générées sont versionnées et servies sans backend ni dépendance CDN. Le catalogue et les modèles communs sont dans `tools/build_site.py`. Pour modifier une offre ou un prix, éditer les données de ce script puis exécuter `python tools/build_site.py` à la racine. Les montants fixes proviennent des anciennes pages; les offres dont le tarif n'était pas publié restent sur devis.
+
+- `frontend/css/main.css` : styles communs et thèmes.
+- `frontend/js/catalog.js` : catalogue public généré à partir des offres.
+- `frontend/js/main.js` : navigation, stockage local du thème, recherche, sélection des formules et aperçu de la demande.
+- Aucune demande n'est envoyée automatiquement ni aucun paiement accepté. Le formulaire prépare des liens WhatsApp et e-mail pour un envoi manuel par le visiteur.
+- Les URLs existantes et les ancres du catalogue sont conservées, y compris les trois routes de formation auparavant vides. Les pages d'alias pointent vers leurs URL canoniques.
+- Test local : démarrer `python -m http.server 8879 --bind 127.0.0.1` puis `python tools/test_storefront.py` avec Playwright, lxml et Chromium installés. `CHROMIUM_PATH` peut sélectionner un navigateur de test. Aucun message n'est envoyé pendant le test.
