@@ -22,6 +22,11 @@ with sync_playwright() as p:
   for route in sorted(pages):
    res=page.goto(base+route,wait_until='load');check(res.status==200,route+' status')
    check(page.locator('h1').count()==1,route+' h1')
+   if w in [1440,390]:
+    for im in page.locator('img[src*=illustrations]').all():
+     im.evaluate('(el)=>el.loading="eager"')
+     check(im.evaluate('(el)=>el.decode().then(()=>el.naturalWidth>0)'),route+' image load')
+     check(bool(im.get_attribute('alt')),route+' alt text')
    check(page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'{w} overflow {route}')
    check(page.locator('.theme-toggle').is_visible(),'theme on '+route)
    page.locator('.theme-toggle').click();check(page.locator('html').get_attribute('data-theme')=='dark',route+' dark')
@@ -53,7 +58,7 @@ with sync_playwright() as p:
   check(page.locator('[data-catalog]').first.locator('[data-no-results]').is_visible(),'empty')
   page.locator('[data-product-search]').fill('')
   page.locator('[data-filter=all]').click()
-  page.locator('article[data-product]').filter(has_text='Restaurants & bars').get_by_role('link',name='Découvrir').click()
+  page.locator('article[data-product]').filter(has_text='Restaurants & bars').get_by_role('link',name='Découvrir',exact=True).click()
   page.get_by_role('link',name='Choisir cette formule').first.click()
   check(page.locator('#service').input_value()=='Restaurants & bars','selected service')
   check(page.locator('#plan').input_value()=='Vitrine','selected plan')
