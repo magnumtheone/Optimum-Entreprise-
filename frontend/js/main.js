@@ -71,7 +71,7 @@
     document.querySelector('#review-heading').textContent=order?'Votre demande de commande est prête':'Votre demande de devis est prête';
     document.querySelector('#review-notice').textContent=order?'Vérifiez votre commande, puis envoyez-la par WhatsApp ou e-mail. Elle ne sera confirmée qu’après accord avec Optimum.':'Vérifiez votre demande, puis envoyez-la par WhatsApp ou e-mail.';
     document.querySelector('#message-preview').textContent=msg;
-    document.querySelector('#send-wa').href='https://wa.me/243840665620?text='+encodeURIComponent(msg);
+    document.querySelector('#send-wa').href='https://wa.me/243816684426?text='+encodeURIComponent(msg);
     document.querySelector('#send-email').href='mailto:optimumentreprise1@gmail.com?subject='+encodeURIComponent(kind+' — '+f.get('service'))+'&body='+encodeURIComponent(msg);
     review.hidden=false;review.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
   });
