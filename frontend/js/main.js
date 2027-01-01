@@ -28,6 +28,63 @@
     search.addEventListener('input',filter);
     document.querySelectorAll('[data-home-filter]').forEach(a=>a.addEventListener('click',()=>{search.value='';select(a.dataset.homeFilter)}));
   });
+  // The recommended card is selected by default. The focus outline moves
+  // with the user's chosen card; actual checkout links retain their own intent.
+  document.querySelectorAll('[data-plan-grid]').forEach(grid=>{
+    const cards=[...grid.querySelectorAll('[data-plan-card]')];
+    if(!cards.length)return;
+    const status=grid.previousElementSibling;
+    const ring=document.createElement('div');
+    ring.className='plan-selection-outline';
+    ring.setAttribute('aria-hidden','true');
+    grid.append(ring);
+    let current=cards.find(c=>c.classList.contains('is-selected'))||cards[0];
+    const paint=(animate=false)=>{
+      if(!current)return;
+      ring.classList.toggle('is-animating',animate);
+      ring.style.transform='translate('+current.offsetLeft+'px,'+current.offsetTop+'px)';
+      ring.style.width=current.offsetWidth+'px';
+      ring.style.height=current.offsetHeight+'px';
+    };
+    function select(card){
+      if(card===current)return;
+      current=card;
+      cards.forEach(c=>{
+        const active=c===card;
+        c.classList.toggle('is-selected',active);
+        const button=c.querySelector('.plan-select');
+        button.setAttribute('aria-pressed',String(active));
+        c.querySelector('[data-plan-choice-label]').textContent=active?'Sélectionnée':'Choisir';
+      });
+      if(status?.matches('[data-plan-status]')){
+        status.querySelector('strong').textContent=card.dataset.planName;
+        status.querySelector('span').textContent='· '+card.dataset.planPrice;
+      }
+      paint(true);
+    }
+    grid.addEventListener('click',e=>{
+      const card=e.target.closest('[data-plan-card]');
+      if(card&&grid.contains(card)&&!e.target.closest('a, input, select, textarea'))select(card);
+    });
+    grid.addEventListener('keydown',e=>{
+      const btn=e.target.closest('.plan-select');
+      if(!btn||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      const i=cards.indexOf(btn.closest('[data-plan-card]'));
+      const target=e.key==='Home'?cards[0]:e.key==='End'?cards.at(-1):cards[(i+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)+cards.length)%cards.length];
+      select(target);target.querySelector('.plan-select').focus({preventScroll:false});
+    });
+    paint(false);grid.dataset.selectionReady='true';
+    if('ResizeObserver' in window){
+      let sizes=cards.map(c=>[c.offsetWidth,c.offsetHeight].join(':')).join('|');
+      const observer=new ResizeObserver(()=>{
+        const next=cards.map(c=>[c.offsetWidth,c.offsetHeight].join(':')).join('|');
+        if(next!==sizes){sizes=next;paint(false)}
+      });
+      observer.observe(grid);cards.forEach(card=>observer.observe(card));
+    }
+    window.addEventListener('resize',()=>paint(false),{passive:true});
+  });
   const form=document.querySelector('#quote-form');if(!form)return;
   const data=window.OPTIMUM_CATALOG||{}, service=form.elements.service,plan=form.elements.plan,selection=document.querySelector('#selection'),review=document.querySelector('#review');
   const params=new URLSearchParams(location.search);

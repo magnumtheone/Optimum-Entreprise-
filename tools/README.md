@@ -24,3 +24,6 @@ Chaque formule comporte deux actions distinctes : **Commander** (parcours de com
 
 ## Grille tarifaire validée le 1er janvier 2027
 Les prix de départ sont centralisés dans `PRICE_FLOORS` (USD) dans le générateur. Le catalogue, les comparateurs, les formulaires et le panier reprennent la même source. Toutes les formules affichent un prix minimum. Le panier inclut les minima des formules sur devis ; le montant total définitif n'est jamais garanti. Les anciens liens de mentorat (formation programmation) et d'IA (conseil IA) continuent de présélectionner la nouvelle offre ; les routes historiques sont conservées.
+
+## Sélection de formule interactive
+Sur chaque fiche, la formule recommandée (ou la première si aucune recommandation) est présélectionnée. Un clic sur la carte, sur son bouton de sélection, ou une navigation au clavier déplace l'unique contour actif. Les deux liens Commander et Demander un devis restent indépendants et conservent la formule associée. Animations désactivées lorsque le navigateur demande une réduction des mouvements.
