@@ -63,7 +63,7 @@
       history=[current,...history.filter(x=>x.ref!==ref)].slice(0,30);
       const saved=put(HISTORY,history);
       $('cart-preview').textContent=msg;
-      $('cart-wa').href='https://wa.me/243840665620?text='+encodeURIComponent(msg);
+      $('cart-wa').href='https://wa.me/243816684426?text='+encodeURIComponent(msg);
       $('cart-mail').href='mailto:optimumentreprise1@gmail.com?subject='+encodeURIComponent('Demande de commande '+ref)+'&body='+encodeURIComponent(msg);
       $('cart-confirm').textContent=saved?'Référence conservée sur cet appareil. Vérifiez puis envoyez par le canal de votre choix.':'Conservez cette référence : stockage local indisponible.';
       $('cart-review').hidden=false;$('cart-review').scrollIntoView({block:'nearest'});
@@ -88,7 +88,7 @@
     trackForm.addEventListener('submit',e=>{
       e.preventDefault();const ref=$('tracking-ref').value.trim();if(!ref)return;
       const msg='Bonjour Optimum Entreprise,\nPouvez-vous me confirmer le statut de ma demande de commande ?\nRéférence : '+ref+'\nMerci.';
-      $('tracking-message').textContent=msg;$('track-wa').href='https://wa.me/243840665620?text='+encodeURIComponent(msg);$('track-mail').href='mailto:optimumentreprise1@gmail.com?subject='+encodeURIComponent('Suivi de demande '+ref)+'&body='+encodeURIComponent(msg);$('tracking-review').hidden=false;
+      $('tracking-message').textContent=msg;$('track-wa').href='https://wa.me/243816684426?text='+encodeURIComponent(msg);$('track-mail').href='mailto:optimumentreprise1@gmail.com?subject='+encodeURIComponent('Suivi de demande '+ref)+'&body='+encodeURIComponent(msg);$('tracking-review').hidden=false;
     });
     const ref=new URLSearchParams(location.search).get('ref');if(ref){$('tracking-ref').value=ref.slice(0,80);trackForm.requestSubmit()}
   }

@@ -22,6 +22,9 @@ with sync_playwright() as p:
   for route in sorted(pages):
    res=page.goto(base+route,wait_until='load');check(res.status==200,route+' status')
    check(page.locator('h1').count()==1,route+' h1')
+   check(page.locator('a[href="tel:+243816684426"]').count()>=2,route+' new phone top and footer')
+   check('840 665 620' not in page.locator('body').inner_text(),route+' old phone removed')
+
    for card in page.locator('.plan-card').all():
     buttons=card.locator('.plan-actions a')
     check(buttons.count()==2,route+' two CTAs')
@@ -92,6 +95,7 @@ with sync_playwright() as p:
   page.locator('#cart-form input[name=consent]').check()
   page.get_by_role('button',name='Préparer mon bon de demande').click()
   check(page.locator('#cart-review').is_visible(),'request preview')
+  check(page.locator('#cart-wa').get_attribute('href').startswith('https://wa.me/243816684426?text='),'cart WA new contact')
   check('Restaurants & bars' in unquote(page.locator('#cart-wa').get_attribute('href')),'wa detail')
   check('Vitrine' in unquote(page.locator('#cart-mail').get_attribute('href')),'email detail')
   check('Client fictif' in page.locator('#cart-preview').inner_text(),'message data')
@@ -106,6 +110,7 @@ with sync_playwright() as p:
    page.screenshot(path=str(output/f'{w}-panier-review.png'),full_page=True)
   page.locator('#cart-confirm a').click()
   check(page.locator('#tracking-review').is_visible(),'tracking page')
+  check(page.locator('#track-wa').get_attribute('href').startswith('https://wa.me/243816684426?text='),'tracking WA new contact')
   check('Référence : OPT-' in page.locator('#tracking-message').inner_text(),'tracking reference')
   check('Envoi déclaré' in page.locator('#request-history').inner_text(),'local declared sent')
   page.goto(base+'/frontend/pages/panier.html')
@@ -125,6 +130,7 @@ with sync_playwright() as p:
   page.locator('#consent').check()
   page.get_by_role('button',name='Préparer mon devis').click()
   check('Demande de devis' in page.locator('#message-preview').inner_text(),'quote message')
+  check(page.locator('#send-wa').get_attribute('href').startswith('https://wa.me/243816684426?text='),'quote WA new contact')
   check('275 $' in unquote(page.locator('#send-wa').get_attribute('href')),'quote price in WhatsApp draft')
   page.goto(base+'/frontend/pages/offre-hotel.html')
   page.locator('.plan-card').filter(has=page.get_by_role('heading',name='Pro',exact=True)).get_by_role('link',name='Commander',exact=True).click()
