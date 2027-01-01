@@ -6,13 +6,14 @@
   const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch{return []}};
   const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
   const valid=x=>x&&typeof x.service==='string'&&typeof x.plan==='string'&&known(x.service,x.plan);
-  let cart=read(CART).filter(valid).filter((x,i,a)=>a.findIndex(y=>y.service===x.service&&y.plan===x.plan)===i).slice(0,24);
+  const normalize=x=>({service:window.OPTIMUM_SERVICE_ALIASES?.[x?.service]||x?.service,plan:window.OPTIMUM_PLAN_ALIASES?.[x?.plan]||x?.plan});
+  let cart=read(CART).map(normalize).filter(valid).filter((x,i,a)=>a.findIndex(y=>y.service===x.service&&y.plan===x.plan)===i).slice(0,24);
   let history=read(HISTORY).filter(x=>x&&typeof x.ref==='string'&&typeof x.date==='string'&&['prepared','sent'].includes(x.state)).slice(0,30);
   const link=(ref)=>'/frontend/pages/suivi.html?ref='+encodeURIComponent(ref);
   const format=n=>new Intl.NumberFormat('fr-FR').format(n)+' $';
-  const price=x=>known(x.service,x.plan)?.[1]||'Sur devis';
-  const subtotal=()=>cart.reduce((n,x)=>n+(price(x)==='Sur devis'?0:Number(price(x).replace(/[^0-9]/g,''))),0);
-  const custom=()=>cart.filter(x=>price(x)==='Sur devis').length;
+  const price=x=>known(x.service,x.plan)?.[1]||'Tarif à confirmer';
+  const subtotal=()=>cart.reduce((n,x)=>n+(known(x.service,x.plan)?.[2]||0),0);
+  const custom=()=>cart.filter(x=>known(x.service,x.plan)?.[3]).length;
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
   function badge(){document.querySelectorAll('[data-cart-count]').forEach(x=>x.textContent=String(cart.length))}
   function warn(msg){const a=$('cart-error');if(a){a.hidden=false;a.textContent=msg}}
@@ -21,7 +22,7 @@
   function resetReview(){current=null;if($('cart-review'))$('cart-review').hidden=true}
   let current=null;
   if(cartRoot){
-    const params=new URLSearchParams(location.search),service=params.get('service'),plan=params.get('plan');
+    const params=new URLSearchParams(location.search),{service,plan}=normalize({service:params.get('service'),plan:params.get('plan')});
     if(service||plan){
       if(known(service,plan)){
         if(!cart.some(x=>x.service===service&&x.plan===plan)){
@@ -44,8 +45,8 @@
       });
       $('cart-empty').hidden=cart.length!==0;
       $('cart-form-card').hidden=!cart.length;
-      $('cart-total').textContent=cart.length&&!cart.some(x=>price(x)!=='Sur devis')?'Sur devis':format(subtotal());
-      $('cart-custom').textContent=custom()===0?'':custom()+' prestation(s) sur devis : montant non inclus.';
+      $('cart-total').textContent=format(subtotal());
+      $('cart-custom').textContent=custom()===0?'':custom()+' prestation(s) sur devis : seuls leurs minima sont inclus.';
     }
     render();
     $('cart-form').addEventListener('input',resetReview);
@@ -57,7 +58,7 @@
       }
       // A random reference indexes a request only; it is not evidence of server receipt.
       const ref='OPT-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
-      const lines=['OPTIMUM ENTREPRISE — BON DE DEMANDE DE COMMANDE','Référence de demande : '+ref,'Date : '+new Date().toLocaleDateString('fr-FR'),'Statut : demande préparée, à envoyer et à confirmer.','',...cart.map((x,i)=>(i+1)+'. '+x.service+' — '+x.plan+' — '+price(x)),'','Sous-total indicatif : '+(cart.every(x=>price(x)==='Sur devis')?'Sur devis':format(subtotal())),...(custom()?['Prestations sur devis : '+custom()+' (non incluses dans ce sous-total).']:[]),'Options, intégrations, frais éventuels et modalités à confirmer.','','Nom / organisation : '+f.get('name'),'Téléphone : '+(f.get('phone')||'Non renseigné'),'E-mail : '+(f.get('email')||'Non renseigné'),'Précisions : '+(f.get('details')||'Aucune'),'','Merci de confirmer la réception, le périmètre et le montant définitif. Aucun paiement effectué.'];
+      const lines=['OPTIMUM ENTREPRISE — BON DE DEMANDE DE COMMANDE','Référence de demande : '+ref,'Date : '+new Date().toLocaleDateString('fr-FR'),'Statut : demande préparée, à envoyer et à confirmer.','',...cart.map((x,i)=>(i+1)+'. '+x.service+' — '+x.plan+' — '+price(x)),'','Minimum indicatif : '+format(subtotal()),...(custom()?['Prestations sur devis : '+custom()+' (seuls les minima sont inclus).']:[]),'Options, intégrations, frais éventuels et modalités à confirmer.','','Nom / organisation : '+f.get('name'),'Téléphone : '+(f.get('phone')||'Non renseigné'),'E-mail : '+(f.get('email')||'Non renseigné'),'Précisions : '+(f.get('details')||'Aucune'),'','Merci de confirmer la réception, le périmètre et le montant définitif. Aucun paiement effectué.'];
       const msg=lines.join('\n');
       current={ref,date:new Date().toISOString(),state:'prepared'};
       history=[current,...history.filter(x=>x.ref!==ref)].slice(0,30);

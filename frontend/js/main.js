@@ -51,12 +51,14 @@
     form.elements.message.required=!order;
     document.querySelector('#message-label').textContent=order?'Précisions sur votre commande (facultatif)':'Décrivez votre projet *';
     notice.hidden=!order;
-    notice.textContent=order?(v&&v[1]==='Sur devis'?'Le tarif de cette formule sera défini avec Optimum avant confirmation. Aucun paiement sur le site.':'Votre commande est une demande à confirmer par Optimum. Aucun paiement sur le site.'):'';
+    notice.textContent=order?(v&&v[3]?'Le montant minimum est affiché. Le tarif définitif de cette formule sur devis sera confirmé avec Optimum. Aucun paiement sur le site.':'Votre commande est une demande à confirmer par Optimum. Aucun paiement sur le site.'):'';
     if(!service.value){selection.hidden=true;return;}
     selection.textContent='Votre choix : '+service.value+(v?' · '+v[0]+' · '+v[1]:'');selection.hidden=false;
   }
-  if([...service.options].some(o=>o.value===params.get('service')))service.value=params.get('service');
-  plans(params.get('plan')||'');
+  const requestedService=window.OPTIMUM_SERVICE_ALIASES?.[params.get('service')]||params.get('service');
+  const requestedPlan=window.OPTIMUM_PLAN_ALIASES?.[params.get('plan')]||params.get('plan');
+  if([...service.options].some(o=>o.value===requestedService))service.value=requestedService;
+  plans(requestedPlan||'');
   service.addEventListener('change',()=>plans());plan.addEventListener('change',updateSummary);
   form.querySelectorAll('[name=intent]').forEach(el=>el.addEventListener('change',updateSummary));
   form.addEventListener('input',()=>{review.hidden=true});
